@@ -1,0 +1,19 @@
+﻿@page "/"
+@code {
+
+    [CascadingParameter]
+    public Task<AuthenticationState>? ClientAuthState { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await accountService.SetupAsync();
+            if ((await ClientAuthState!).User.Identity!.IsAuthenticated == true)
+                NavManager.NavigateTo("app/home", false, false);
+            else
+                NavManager.NavigateTo("Account/login", false, true);
+        }catch{
+            NavManager.NavigateTo("Account/login", false, true);
+        }
+    }
+}
